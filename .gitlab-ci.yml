@@ -25,7 +25,7 @@ generate_report:
     - sdk install kotlin  # Install Kotlin using SDKMAN
 
     # Run the Kotlin function (replace with your file path)
-    - kotlin -cp target/test-classes:target/classes hellocucumber.CucumberReportGeneratorK
+    - kotlin -cp target/test-classes:target/classes hellocucumber.CucumberReportGeneratorKt
   artifacts:
     paths:
       - target/cucumber-html-reports  # Save the generated reports as artifacts
