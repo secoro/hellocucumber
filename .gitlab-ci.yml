@@ -17,12 +17,15 @@ generate_report:
   dependencies:
     - test
   script:
+    # Install necessary dependencies (curl, unzip, zip)
     - apt-get update -y
-    - apt-get install -y unzip curl  # Install dependencies for SDKMAN
+    - apt-get install -y curl unzip zip  # Install curl, unzip, and zip
     - curl -s "https://get.sdkman.io" | bash  # Install SDKMAN
     - source "$HOME/.sdkman/bin/sdkman-init.sh"  # Initialize SDKMAN
-    - sdk install kotlin  # Install Kotlin
-    - kotlin -cp target/test-classes:target/classes hellocucumber.CucumberReportGeneratorKt
+    - sdk install kotlin  # Install Kotlin using SDKMAN
+
+    # Run the Kotlin function (replace with your file path)
+    - kotlin -cp target/test-classes:target/classes hellocucumber.CucumberReportGeneratorK
   artifacts:
     paths:
       - target/cucumber-html-reports  # Save the generated reports as artifacts
