@@ -1,0 +1,35 @@
+stages:
+  - test      # Stage to run tests
+  - report    # Stage to generate the report
+  - deploy    # Stage to deploy the reports to GitLab Pages (optional)
+
+# Job to run tests
+test:
+  stage: test
+  image: maven:3.8.4-openjdk-11
+  script:
+    - mvn clean test
+
+# Job to generate the Cucumber HTML report
+generate_report:
+  stage: report
+  image: openjdk:11-jdk
+  dependencies:
+    - test
+  script:
+    - apt-get update && apt-get install -y kotlin  # Install Kotlin if necessary
+    - kotlin -cp target/test-classes:target/classes hellocucumber.CucumberReportGeneratorKt
+  artifacts:
+    paths:
+      - target/cucumber-html-reports  # Save the generated reports as artifacts
+
+# Job to deploy reports to GitLab Pages (optional)
+deploy_pages:
+  stage: deploy
+  script:
+    - mv target/cucumber-html-reports public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main  # Deploy only when pushing to the main branch
