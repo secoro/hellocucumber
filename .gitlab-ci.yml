@@ -1,5 +1,6 @@
 stages:
   - test
+  - report
 
 cucumber_tests:
   stage: test
@@ -8,5 +9,14 @@ cucumber_tests:
     - mvn test
   artifacts:
     paths:
+      - target/cucumber-reports/cucumber.json
+    expire_in: 7 days
+
+generate_report:
+  stage: report
+  image: maven:3.8.6-openjdk-11
+  script:
+    - mvn verify
+  artifacts:
+    paths:
       - target/cucumber-reports/
-    when: always
