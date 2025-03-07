@@ -5,15 +5,15 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.assertj.core.api.Assertions.assertThat
 
-fun isItFriday(today: String) = "Nope"
+fun isItFriday(today: String) = if (today == "Friday") "TGIF" else "Nope"
 
 class StepDefinitions {
     private lateinit var today: String
     private lateinit var actualAnswer: String
 
-    @Given("today is Sunday")
-    fun today_is_Sunday() {
-        today = "Sunday"
+    @Given("today is {string}")
+    fun today_is(today: String) {
+        this.today = today
     }
 
     @When("I ask whether it's Friday yet")

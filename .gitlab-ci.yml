@@ -1,22 +1,39 @@
 stages:
   - test
   - report
+  - deploy
 
-cucumber_tests:
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+test-integration:
   stage: test
   image: maven:3.8.6-openjdk-11
   script:
-    - mvn test
+    - mvn clean test
   artifacts:
     paths:
       - target/cucumber-reports/cucumber.json
-    expire_in: 7 days
 
-generate_report:
+generate-html-report:
   stage: report
-  image: maven:3.8.6-openjdk-11
+  image: node:18
   script:
-    - mvn verify
+    - mkdir -p reports
+    - npm install cucumber-html-reporter
+    - node index.js
   artifacts:
     paths:
-      - target/cucumber-reports/
+      - reports/
+  dependencies:
+    - test-integration
+
+deploy-report:
+  stage: deploy
+  image: alpine
+  script:
+    - mkdir -p public
+    - cp -r reports/* public/
+  artifacts:
+    paths:
+      - public
