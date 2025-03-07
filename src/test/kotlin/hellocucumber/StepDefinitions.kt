@@ -5,7 +5,7 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.assertj.core.api.Assertions.assertThat
 
-fun isItFriday(today: String) = "Aapje"
+fun isItFriday(today: String) = "Nope"
 
 class StepDefinitions {
     private lateinit var today: String
