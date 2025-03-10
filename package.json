@@ -1,5 +1,16 @@
 {
+  "devDependencies": {
+    "multiple-cucumber-html-reporter": "^3.9.2"
+  },
+  "cypress-cucumber-preprocessor": {
+    "cucumberJson": {
+      "generate": false,
+      "outputFolder": "cypress/cucumber-json",
+      "filePrefix": "",
+      "fileSuffix": ".cucumber"
+    }
+  },
   "dependencies": {
-    "cucumber-html-reporter": "^5.5.0"
+    "cucumber-html-reporter": "^7.2.0"
   }
 }
