@@ -10,5 +10,5 @@ Feature: Is it Friday yet?
     Examples:
       | day            | answer |
       | Friday         | TGIF   |
-      | Sunday         | TGIF   |
+      | Sunday         | Nope   |
       | anything else! | Nope   |
