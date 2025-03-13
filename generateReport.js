@@ -1,4 +1,6 @@
 const report = require('multiple-cucumber-html-reporter');
+require('dotenv').config();
+const someVersion = process.env.SOME_VERSION ?? '1.0.0';
 
 report.generate({
     jsonDir: './target/cucumber-reports/',
@@ -14,11 +16,13 @@ report.generate({
             version: '10'
         }
     },
+    pageFooter: '<div></div>',
     customData: {
         title: 'Metadata',
         data: [
             { label: 'Project', value: 'Cucumber Test Automation' },
             { label: 'Release', value: '1.0.0' },
+            { label: 'Some Version', value: someVersion },
             { label: 'Execution Start Time', value: new Date().toLocaleString() },
             { label: 'Execution End Time', value: new Date().toLocaleString() }
         ]
