@@ -11,6 +11,7 @@ import org.junit.platform.suite.api.Suite
 @SelectPackages("hellocucumber")
 @ConfigurationParameter(
     key = Constants.PLUGIN_PROPERTY_NAME,
-    value = "json:target/cucumber-reports/cucumber.json"
+    value = "json:target/cucumber-reports/cucumber.json, " +
+            "hellocucumber.SummaryJsonFormatter:target/cucumber-reports/summary.json"
 )
 class RunCucumberTest
