@@ -20,10 +20,8 @@ Ensure you have the following installed:
 
 2. **Run tests with Maven:**
    ```sh
-   mvn clean test || true
+   mvn clean test
    ```
-   The `|| true` ensures that even if tests fail, the pipeline continues.
-
 
 3. **Generate the HTML report:**
    ```sh
