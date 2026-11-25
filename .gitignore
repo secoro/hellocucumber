@@ -10,5 +10,5 @@
 target/
 .idea/
 node_modules/
-reports/*
+report/*
 .env

@@ -1,32 +1,44 @@
-const report = require('multiple-cucumber-html-reporter');
-require('dotenv').config();
-const someVersion = process.env.SOME_VERSION ?? '1.0.0';
+import * as reportGenerator from 'multiple-cucumber-html-reporter';
 
-const stamp = new Date().toISOString().slice(0, 10);
+// Hide Device & OS, Browsers and Top 10 Tags cards as they are not very useful
+const customStyle = `
+      div:has(> #device-os-chart),
+      div:has(> #browser-chart),
+      div:has(> #tag-distribution-chart) {
+        display: none !important;
+      }
+    `;
 
-report.generate({
-    jsonDir: './target/cucumber-reports/',
-    reportPath: `./reports/${stamp}`,
-    metadata: {
-        browser: {
-            name: 'chrome',
-            version: '100'
-        },
-        device: 'Local test machine',
-        platform: {
-            name: 'Windows',
-            version: '10'
-        }
-    },
-    pageFooter: '<div></div>',
-    customData: {
-        title: 'Metadata',
-        data: [
-            { label: 'Project', value: 'Cucumber Test Automation' },
-            { label: 'Release', value: '1.0.0' },
-            { label: 'Some Version', value: someVersion },
-            { label: 'Execution Start Time', value: new Date().toLocaleString() },
-            { label: 'Execution End Time', value: new Date().toLocaleString() }
-        ]
-    }
-});
+const dashboardMetadata = {
+    username: false,
+    nodeVersion: false,
+    reportVersion: "4.7.0", // multiple-cucumber-html-reporter version
+    architecture: false,
+    release: "3.8.0", // regressietest version
+}
+
+const options = {
+    jsonDir: "./target/cucumber-reports",
+    reportPath: "./report",
+    reportName: "Regressietesten",
+    logging: "info",
+    pageFooter: "<div></div>", // Override default footer with empty div
+    customStyle: customStyle,
+    displayDuration: true,
+    humanReadableDuration: true,
+    durationInMS: true,
+    dateFormat: "dd/MM/yyyy",
+    timeFormat: "HH:mm:ss",
+    displayChartPercentages: true,
+
+    // Feature metadata
+    // Left empty because we're not interested in default metadata
+    customMetadata: true,
+    metadata: [],
+
+    // Dashboard metadata
+    // Customize to only show relevant metadata
+    customData: dashboardMetadata,
+}
+
+reportGenerator.generate(options);
